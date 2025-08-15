@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payroll Details</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Volkhov:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<style>
+  body{
+    background-color: white !important;
+  }
+</style>
+<body>
+  <div class="page-container">
+    <div class="sidebar">
+      <a href="overview.html">Overview</a>
+      <a class="active" href="payroll.html">Payroll</a>
+      <a href="payslip.html">Payslip</a>
+    </div>
+    <div class="content-area">
+      <!-- Top bar: Title left, buttons right -->
+      <div class="top-bar-payroll">
+        <h2 class="page-title">Payroll Details</h2>
+        <div class="top-buttons">
+          <button class="btn-filter">This Month <span><img src="Images/month.png" width="20px" height="25px"></span></button>
+          <button class="btn-download" id="downloadBtn">Download</button>
+        </div>
+      </div>
+      <!-- Card with form -->
+      <div class="card payroll-card">
+        <form id="payrollForm" autocomplete="off">
+          <div class="grid">
+            <div>
+              <label>Employee Name</label>
+              <input required name="employeeName" id="employeeName">
+            </div>
+            <div>
+              <label>Employee Role</label>
+              <input required name="employeeRole" id="employeeRole">
+            </div>
+            <div>
+              <label>Employee ID</label>
+              <input required name="employeeId" id="employeeId">
+            </div>
+            <div>
+              <label>Date</label>
+              <input required type="date" name="date" id="date">
+            </div>
+            <div>
+              <label>Basic Salary</label>
+              <input required name="basicSalary" type="number" id="basicSalary" min="0">
+            </div>
+            <div>
+              <label>Total Salary</label>
+              <input required name="totalSalary" type="number" id="totalSalary" min="0">
+            </div>
+            <div>
+              <label>No of Working Days</label>
+              <input required name="workingDays" type="number" id="workingDays">
+            </div>
+            <div>
+              <label>Total Present Days</label>
+              <input required name="presentDays" type="number" id="presentDays">
+            </div>
+            <div>
+              <label>Total Leave Days</label>
+              <input required name="leaveDays" type="number" id="leaveDays">
+            </div>
+            <div>
+              <label>Additions</label>
+              <input required name="additions" type="number" id="additions">
+            </div>
+            <div>
+              <label>Deductions</label>
+              <input required name="deductions" type="number" id="deductions">
+            </div>
+          </div>
+          <div class="form-buttons">
+            <button type="submit" class="btn-submit">Submit Payroll</button>
+            <button type="button" class="btn-cancel" onclick="document.getElementById('payrollForm').reset()">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <div id="msg" class="msg-error"></div>
+    </div>
+  </div>
+  <script src="JS/script.js"></script>
+  <script>
+    document.getElementById('payrollForm').onsubmit = function(e) {
+      e.preventDefault();
+      let data = {};
+      [...this.elements].forEach(el => { if (el.name) data[el.name] = el.value; });
+      for(let k in data) if(!data[k]) { document.getElementById('msg').textContent = "All fields required"; return;}
+      data.totalEarnings = calcTotalEarnings(data);
+      savePayroll(data);
+      window.location.href = "payslip.html";
+    };
+    document.getElementById('downloadBtn').onclick = function(){
+      let arr = JSON.parse(localStorage.getItem("payrolls") || "[]");
+      if(!arr.length) { document.getElementById('msg').textContent = "No payrolls yet!"; return;}
+      let header = Object.keys(arr[0]).join(",");
+      let body = arr.map(obj=>Object.values(obj).join(",")).join("\n");
+      let csv = header+"\n"+body;
+      let blob = new Blob([csv], {type:"text/csv"});
+      let link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "payrolls.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    };
+  </script>
+</body>
+</html>

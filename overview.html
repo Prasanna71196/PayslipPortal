@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Overview</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link href="https://fonts.googleapis.com/css?family=Quicksand:400,500,700&display=swap" rel="stylesheet" />
+<style>
+  body{
+    background-color: white !important;
+  }
+</style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <a class="active" href="overview.html">Overview</a>
+    <a href="payroll.html">Payroll</a>
+    <a href="payslip.html">Payslip</a>
+  </div>
+  <div class="main-content">
+    <div class="top-bar">
+       <div class="top-left">
+    <h2>Good Morning <span id="userName"></span>!!!</h2>
+  </div>
+  <div class="top-center">
+    <div class="search-box">
+      <input type="text" placeholder="Search">
+      <button><img class="" src="Images/search-yellow.png" alt="Search"></button>
+    </div>
+  </div>
+      <div class="top-right">
+        <div class="icon-btn">
+          <img src="Images/bell.png" alt="Notifications">
+          <span class="badge">2</span>
+        </div>
+        <img class="profile-pic" src="Images/woman.png" alt="Profile">
+      </div>
+    </div>
+
+    <div class="dashboard-container">
+
+      <!-- Stat Cards Row -->
+      <div class="stat-container">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <img src="Images/group-white.png" alt="">
+          </div>
+          <div>
+            <span>Total Employees</span><br>
+            <span id="totalEmp">15</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <img src="Images/user-white.png" alt="">
+          </div>
+          <div>
+            <span>Number Of Leave</span><br>
+            <span id="totalLeave">4</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <img src="Images/new-employee-white.png" alt="">
+          </div>
+          <div>
+            <span>New Employee’s</span><br>
+            <span id="newEmp">2</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <img src="Images/flight-white.png" alt="">
+          </div>
+          <div>
+            <span>Holiday of this Year</span><br>
+            <span id="holiday">11</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar & Meetings Row -->
+      <div class="two-col">
+        <!-- Calendar -->
+        <div>
+          <h3>Calendar</h3>
+          <div id="calendar" class="calendar-box"></div>
+        </div>
+        <!-- Upcoming Meetings -->
+        <div class="meetings">
+          <div class="meetings-header">
+            <h3>Upcoming Meetings</h3>
+            <a href="#">View All</a>
+          </div>
+
+          <div class="meetings-box">
+            <div id="meetingsList"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div>
+    <!-- <div>
+      <label for="searchMeeting">Search Meeting:</label>
+      <input type="text" id="searchMeeting" />
+      <button onclick="searchMeeting()">Search</button>
+      <div id="searchResult"></div>
+    </div>
+  </div> -->
+  </div>
+  <div id="dialog"
+    style="display:none;position:fixed;top:20%;left:45%;background:#fffcdc;border:2px solid #f6c950;padding:20px;border-radius:9px;">
+    <div id="dialogContent"></div>
+    <button onclick="document.getElementById('dialog').style.display='none'">Close</button>
+  </div>
+  </div>
+  <script src="JS/script.js"></script>
+  <script>
+    // Demo user
+    document.getElementById('userName').textContent = getUser().name || "User";
+    // Upcoming meetings
+    let meetings = [
+      { title: "Client Meeting", time: "10:00 AM", date: "2025-05-17" },
+      { title: "Team Meeting", time: "11:00 AM", date: "2025-05-17" },
+      { title: "HR Interview", time: "2:00 PM", date: "2025-05-19" },
+      { title: "Client Meeting", time: "4:00 PM", date: "2025-05-19" }
+    ];
+    let mlist = document.getElementById('meetingList');
+    mlist.innerHTML = meetings.map(m => `<li>${m.title} - ${m.time} <small>(${m.date})</small></li>`).join('');
+    function showMeetings(date) {
+      let dayMeetings = meetings.filter(m => m.date === date);
+      let html = dayMeetings.map(m => `${m.title} - ${m.time}`).join("<br>");
+      dialogContent.innerHTML = html || "No meetings";
+      dialog.style.display = "block";
+    }
+    function showAllMeetings() {
+      dialogContent.innerHTML = meetings.map(m => `${m.title} - ${m.time} (${m.date})`).join("<br>");
+      dialog.style.display = "block";
+    }
+    function searchMeeting() {
+      let txt = searchMeeting.value.toLowerCase();
+      let res = meetings.filter(m => m.title.toLowerCase().includes(txt) || m.date.includes(txt));
+      searchResult.innerHTML = res.length ? res.map(m => `${m.title} - ${m.time} (${m.date})`).join("<br>") : "No match";
+    }
+  </script>
+</body>
+
+</html>

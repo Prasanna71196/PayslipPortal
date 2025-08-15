@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Payslip Details</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Volkhov:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    body{
+      background-color: white !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <a href="overview.html">Overview</a>
+    <a href="payroll.html">Payroll</a>
+    <a class="active" href="payslip.html">Payslip</a>
+  </div>
+  <div class="main-content">
+    <h2 style="text-align: center;">Payslip Details</h2>
+    <div id="payslipContainer"></div>
+   
+  </div>
+<script src="JS/script.js"></script>
+<script>
+ // Helper to get month name from date string
+function getMonthName(dateStr) {
+  const monthNames = [ '', 'January', 'February', 'March', 'April', 'May', 'June',
+                          'July', 'August', 'September', 'October', 'November', 'December' ];
+  if (!dateStr) return '';
+  const parts = dateStr.split('-');
+  const monthNum = Number(parts[1]);
+  return isNaN(monthNum) ? '' : monthNames[monthNum];
+}
+
+let data = getLastPayroll();
+let p = document.getElementById('payslipContainer');
+
+if(!data.employeeName) {
+  p.innerHTML = "<p>No payroll data entered yet. <a href='payroll.html'>Fill payroll</a></p>";
+} else {
+  const monthName = getMonthName(data.date);
+  p.innerHTML = `
+    <div class="payslip-card">
+      <div class="payslip-header">
+        <div>
+          <div class="payslip-row"><span class="plabel">Employee Name</span>: ${data.employeeName}</div>
+          <div class="payslip-row"><span class="plabel">Employee I’D</span>: ${data.employeeId}</div>
+          <div class="payslip-row"><span class="plabel">Role</span>: ${data.employeeRole}</div>
+        </div>
+        <div>
+          <div class="payslip-row"><span class="plabel">Date</span>: ${data.date || '--'}</div>
+          <div class="payslip-row"><span class="plabel">Month</span>: ${monthName || '--'}</div>
+        </div>
+      </div>
+      <div class="payslip-table-container">
+        <table class="payslip-table payslip-main">
+          
+          <tr>
+            <th colspan="2">Employee Details</th>
+            <th colspan="2">Earnings</th>
+            <th>Additions</th>
+            <th>Deductions</th>
+          </tr>
+          <tr>
+            <th>Employee I'd</th>
+            <th>Employee Name</th>
+            <th>Basic salary</th>
+            <th>Total Salary</th>
+            <th>Amount</th>
+            <th>Amount</th>
+          </tr>
+             <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>   
+          <tr>
+            <td>${data.employeeId}</td>
+            <td>${data.employeeName}</td>
+            <td>${data.basicSalary}</td>
+            <td>${data.totalSalary}</td>
+            <td>${data.additions}</td>
+            <td>${data.deductions}</td>
+          </tr>
+       <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>        
+        </table>
+      </div>
+      <div class="payslip-total">
+        Total Earnings: <b>₹${data.totalEarnings}</b>
+      </div>
+    </div>
+  `;
+}
+
+</script>
+</body>
+</html>

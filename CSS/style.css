@@ -1,0 +1,956 @@
+/* === GLOBAL/BODY === */
+body {
+  font-family: "Quicksand", sans-serif;
+  margin: 0;
+  background: #ffece1; /* soft peach */
+}
+
+/* ==== SIDEBAR ==== */
+.sidebar {
+  width: 200px;
+  background: #45525c;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 160px;
+}
+
+.sidebar a {
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 24px;
+  display: block;
+  font-weight: 500;
+  border-left: 4px solid transparent;
+  transition: background .2s;
+}
+
+.sidebar a.active, .sidebar a:hover {
+  background: #f6c950;
+  color: #333;
+  border-left: 4px solid #333;
+}
+
+/* === LOGIN PAGE SPLIT LAYOUT === */
+.login-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100vw;
+  gap: 150px;
+}
+.login-title {
+  font-size: 2.5em;
+  font-weight: 800;
+  margin-bottom: 36px;
+  text-align: center;
+  width: 100%;
+  color: #222;
+}
+.login-img-side {
+  flex: 0 0 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-circular-img {
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: none;
+}
+.login-form-side {
+  flex: 0 0 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 320px;
+  max-width: 380px;
+  padding: 0;
+}
+.form-group { width: 100%; margin-bottom: 18px; position: relative; }
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 22px;
+  width: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: visible;
+}
+.input-icon svg {
+  height: 22px;
+  width: 22px;
+  display: block;
+}
+input[type="text"], input[type="password"] {
+  width: 100%;
+  padding: 14px 18px 14px 44px;
+  border: 1.5px solid #111;
+  border-radius: 7px;
+  font-size: 1em;
+  background: #ffece1;
+  transition: border .2s;
+}
+input[type="text"]:focus, input[type="password"]:focus {
+  outline: none;
+  border-color: #333;
+}
+.toggle-password {
+  position: absolute;
+  /* right: 2px; */
+ padding-left: 280px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: right;
+  justify-content: right;
+}
+.toggle-password svg {
+  height: 22px;
+  width: 28px;
+  display: block;
+  pointer-events: none;
+  padding-bottom: 10px;
+ 
+}
+.password-group { position: relative; }
+.forgot-link {
+  font-size: 0.98em;
+  color: #a0650c;
+  text-align: right;
+  font-weight: bold;
+
+}
+.login-btn {
+  width: 125%;
+  background: #f8cc14;
+  color: #510606;
+  padding: 13px 0;
+  font-weight: 500;
+  font-size: 1.15em;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: background .19s;
+}
+.login-btn:hover { background: #ffae32; }
+.err-msg {
+  color: #c15454;
+  font-size: 1em;
+  min-height: 24px;
+  margin-top: 10px;
+}
+
+/* Responsive: Stack image above form on small screens */
+@media (max-width: 900px) {
+  .login-row {
+    flex-direction: column;
+    gap: 25px;
+    padding: 10px;
+  }
+  .login-img-side, .login-form-side {
+    margin: 0;
+    width: 99vw;
+    max-width: 99vw;
+    min-width: 0;
+  }
+  .login-circular-img {
+    width: 175px;
+    height: 175px;
+  }
+  .login-form-side { max-width: 96vw; }
+}
+
+/* === MAIN CONTENT COMMON === */
+.main-content {
+  margin-left: 220px;
+  padding: 36px 28px;
+  min-height: 100vh;
+}
+h2 { margin-top: 0; }
+/* .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px; } */
+
+
+/* === BUTTONS & FORMS === */
+input, select {
+ width: 58%;
+  padding: 12px;
+  border: 1px solid black;
+  /* border-radius: 7px; */
+  background: #feeba8;
+  font-size: 1em;
+  margin-bottom: 0;
+}
+   
+
+.actions { display: flex; gap: 10px; margin-top: 20px; }
+button.primary {
+  background: #f6c950;
+  color: #222;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1em;
+}
+button {
+  padding: 10px 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor:pointer;
+}
+
+/* ========== Payroll Page ========== */
+.page-container {
+  display: flex;
+  min-height: 100vh;
+}
+.content-area {
+  margin-left: 200px;
+  min-height: 100vh;
+  width: calc(100vw - 200px);
+  background: transparent;
+  padding: 46px 32px 22px 32px;
+  box-sizing: border-box;
+}
+/* Top bar + buttons */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  background-color: #FFF4CE;
+}
+.top-bar-payroll {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+
+}
+.page-title {
+  font-size: 2.2em;
+  font-weight: 500;
+  margin: 0 0 24px 0;
+}
+.top-buttons {
+  display: flex;
+  gap: 14px;
+}
+.btn-filter {
+  background: #444e54;
+  color: #fff;
+  padding: 10px 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  margin-right: 8px;
+  font-size: 1em;
+  cursor: pointer;
+}
+.btn-download {
+  background: #f8cc14;
+  color: #333;
+  padding: 10px 22px;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  font-size: 1em;
+  cursor: pointer;
+}
+/* Card form */
+.card.payroll-card {
+  background: #feeba8;
+  border-radius: 16px;
+  padding: 34px 28px 32px 28px;
+  margin-top: 22px;
+  box-shadow: 0 2px 9px #ecd79533;
+  max-width: 100%;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 28px;
+  margin-bottom: 22px;
+}
+.card.payroll-card label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+
+/* Remove number input spinners in Chrome, Safari, Edge, Opera */
+.card.payroll-card input[type=number]::-webkit-outer-spin-button,
+.card.payroll-card input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Remove number input spinners in Firefox */
+.card.payroll-card input[type=number] {
+  -moz-appearance: textfield;
+}
+
+
+.card.payroll-card input[type="text"]:focus, 
+.card.payroll-card input[type="number"]:focus, 
+.card.payroll-card input[type="date"]:focus {
+  outline: none;
+  border-color: #e1c936;
+}
+/* Buttons in the card */
+.form-buttons {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-top: 30px;
+}
+.btn-submit, .btn-cancel {
+  padding: 13px 38px;
+  font-size: 1.12em;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-submit {
+  background: #f8cc14;
+  color: #222;
+}
+.btn-submit:hover {
+  background: #f8cc14;
+}
+.btn-cancel {
+  background: #454e55;
+  color: #fff;
+}
+.btn-cancel:hover {
+  background: #24282b;
+}
+.msg-error {
+  color: #c15454;
+  font-weight: 600;
+  font-size: 1.05em;
+  margin-top: 26px;
+  text-align: center;
+}
+
+/* -- Other Components (Payslip, Stat, etc.) -- */
+.login-box {
+  max-width:400px;
+  background: #fff8e2;
+  margin: 80px auto;
+  border-radius: 12px;
+  box-shadow:0 4px 20px #dbe2ed;
+  padding: 36px 34px;
+}
+input[type="password"], input[type="text"] {
+  width: 100%;
+  margin-bottom: 16px;
+}
+label { font-weight: 500; display: block; margin-bottom: 6px; }
+.err-msg { color: #d65252; font-size: 0.97em; }
+@media (max-width: 900px) {
+  .main-content { margin-left: 140px; padding: 15px;}
+  .sidebar { width: 120px; }
+  .grid { grid-template-columns: 1fr; gap: 15px;}
+  .login-box { margin: 25px; }
+}
+.payslip-table {
+  display:flex;
+
+  border-collapse: collapse;
+  font-size: 1em;
+  margin: 30px 0;
+  width: 100%;
+  background: #fdf4e8;
+  border:1px solid #44423f;
+}
+.payslip-table th{
+   border: 2.5px solid #a18b28 ;
+   padding: 10px 14px;
+   text-align: left;
+}
+
+.payslip-table th,.payslip-table td {
+border-right:2.5px solid #a18b28 !important;
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* background: #FFF4CE; */
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+.top-left {
+  flex: 1;
+}
+.top-center {
+  flex: 1;
+  display: flex;
+  justify-content: center; /* center search box horizontally */
+}
+.top-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end; /* push icons to the right */
+  align-items: center;
+  gap: 15px;
+}
+.top-bar h2 {
+  margin: 0;
+}
+
+.search-box {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.search-box input {
+  border: none;
+  padding: 6px 10px;
+  outline: none;
+}
+.search-box img {
+  width: 22px;
+  height: 22px;
+}
+
+.search-box button {
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.icon-btn {
+  position: relative;
+}
+
+.icon-btn img {
+  width: 22px;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: red;
+  color: white;
+  font-size: 10px;
+  border-radius: 50%;
+  padding: 2px 5px;
+}
+
+.profile-pic {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+
+/* Stat cards */
+.dashboard-container {
+  background: #FFF4CE;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 35px; /* space between top bar and dashboard */
+}
+
+.stat-container {
+  display: flex;
+  gap: 15px;
+}
+
+.stat-card {
+  background: #f8cc14;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 4px 16px #f6e7bd;
+  cursor: pointer;
+  flex: 1;
+}
+
+.stat-icon {
+  background: #455a64;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon img {
+  width: 22px;
+  height: 22px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Calendar Styling */
+.calendar-box {
+  background: #FEEBA8;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.calendar-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calendar-header h4 {
+
+  margin: 0;
+}
+
+.calendar-header button {
+  background: #FFF4CE;
+  border: 1px solid #f8cc14;
+  border-radius: 50%;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-top: 10px;
+}
+
+.calendar-day {
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.calendar-day.today {
+  background: #f8cc14;
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+}
+
+
+.meetings {
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.meetings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  /* space between header and list */
+}
+
+.meetings-header h3 {
+  margin: 0;
+}
+
+.meetings-header a {
+  font-size: 0.9em;
+  color: red;
+  text-decoration: none;
+}
+
+.meetings-box {
+  background: #ffe0b2;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.meeting-item {
+  border: 1px solid #455A64;
+  padding: 10px 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.meeting-title {
+  font-weight: bold;
+}
+
+.meeting-date {
+  text-align: right;
+  font-size: 0.85em;
+}
+
+
+@media (max-width: 900px) {
+  .login-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .login-circular-img {
+    width: 200px;
+    height: 200px;
+  }
+   .dashboard-container {
+    margin-top: 35px;
+  }
+}
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .stat-container {
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    flex: 1 1 calc(50% - 15px);
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile (max-width: 600px) */
+@media (max-width: 600px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .top-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .stat-card {
+    flex: 1 1 100%;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(7, minmax(25px, 1fr));
+  }
+}
+
+
+
+/* --- Payroll Page Responsive --- */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .content-area {
+    padding: 16px 2vw;
+    margin-left: 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .top-bar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .form-buttons {
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+.page-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar already styled */
+
+.content-area {
+  flex: 1;
+  margin-left: 200px;
+  min-height: 100vh;
+  background: transparent;
+  padding: 48px 40px 32px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.page-title {
+  font-size: 2em;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.top-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-filter {
+  background: #444e54;
+  color: #fff;
+  padding: 10px 20px;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  font-size: 1.05em;
+  cursor: pointer;
+  box-shadow: 0 2px 6px #e1c8932c;
+}
+.btn-download {
+  background: #ffd954;
+  color: #222;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 1.05em;
+  cursor: pointer;
+  box-shadow: 0 2px 6px #e1c8932c;
+}
+
+.card.payroll-card {
+  background: #feeba8;
+  border-radius: 18px;
+  box-shadow: 0 3px 16px #e5d4a433;
+  margin-top: 16px;
+  padding: 38px 32px 36px 32px;
+  max-width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 28px;
+  margin-bottom: 30px;
+}
+
+.card.payroll-card label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.card.payroll-card input[type="text"],
+.card.payroll-card input[type="number"],
+.card.payroll-card input[type="date"] {
+  width: 58%;
+  padding: 12px;
+  border: 1px solid black;
+  /* border-radius: 7px; */
+  background: #feeba8;
+  font-size: 1em;
+  margin-bottom: 0;
+}
+
+.card.payroll-card input[type="text"]:focus,
+.card.payroll-card input[type="number"]:focus,
+.card.payroll-card input[type="date"]:focus {
+  outline: none;
+  border-color: #e1c936;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.btn-submit, .btn-cancel {
+  padding: 13px 38px;
+  font-size: 1.12em;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-submit {
+  background: #f8cc14;
+  color: #222;
+}
+.btn-submit:hover {
+  background: #e1c936;
+}
+.btn-cancel {
+  background: #454e55;
+  color: #fff;
+}
+.btn-cancel:hover {
+  background: #24282b;
+}
+
+/* Responsive: */
+@media (max-width: 1200px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 780px) {
+  .content-area { padding: 18px 5vw 18px 5vw; }
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .form-buttons { flex-direction: column; gap: 14px; }
+  .top-bar { flex-direction: column; gap: 10px; align-items: flex-start; }
+}
+
+.payslip-card {
+  max-width: 950px;
+  background: #fff6ce;
+  margin: 30px auto;
+  border-radius: 8px;
+  padding: 38px 34px 34px 34px;
+  /* box-shadow: 0 4px 24px #fde5a4; */
+}
+
+.payslip-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 34px;
+  margin-bottom: 28px;
+  font-size: 1.35em;
+}
+
+.payslip-row {
+  margin-bottom: 16px;
+  font-size: 1.11em;
+}
+
+.plabel {
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.payslip-table-container {
+  margin: 16px 0 0 0;
+}
+
+.payslip-main {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+  background: #f8cc14;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  box-shadow: 0 2px 12px #ffe16960;
+  font-size: 1em;
+}
+.payslip-main th, .payslip-main td {
+  /* border: 1px solid #c4ab45; */
+  padding: 13px 14px;
+  text-align: center;
+}
+.payslip-main th {
+  background: #f8cc14;
+  font-size: 1.09em;
+  font-weight: bold;
+}
+.payslip-main tr th[colspan] {
+  border-bottom: 2.5px solid #a18b28;
+}
+
+.payslip-main tr td {
+  background: #feeba8;
+}
+
+.payslip-total {
+  font-size: 1.25em;
+  text-align: right;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .payslip-card { padding: 14px 2vw; }
+  .payslip-header { flex-direction: column; gap: 10px; font-size: 1em; }
+  .payslip-main th, .payslip-main td { padding: 9px 8px; font-size: 0.98em; }
+  .payslip-total { font-size: 1.08em; }
+}
+
+/* Improve column widths: Make Additions and Deductions wider */
+.payslip-main th:nth-child(5),
+.payslip-main th:nth-child(6),
+.payslip-main td:nth-child(5),
+.payslip-main td:nth-child(6) {
+  min-width: 130px;
+  width: 14vw;
+}
+
+/* Make Employee Details/Earnings more compact */
+.payslip-main th:nth-child(1),
+.payslip-main th:nth-child(2),
+.payslip-main th:nth-child(3),
+.payslip-main th:nth-child(4),
+.payslip-main td:nth-child(1),
+.payslip-main td:nth-child(2),
+.payslip-main td:nth-child(3),
+.payslip-main td:nth-child(4) {
+  min-width: 90px;
+  width: 7vw;
+}
+
+/* More vertical padding for all th, td */
+.payslip-main th, .payslip-main td {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+/* Responsive: On small screens, allow all columns to shrink */
+@media (max-width: 800px) {
+  .payslip-main th,
+  .payslip-main td {
+    min-width: 60px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+
